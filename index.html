@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lights Out</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Lights <span>Out</span></h1>
+      <p class="sub">Pressing a light flips it and its four neighbours. Turn them all off.</p>
+    </header>
+
+    <section class="controls">
+      <label>Board
+        <select id="size">
+          <option value="3">3 × 3</option>
+          <option value="4">4 × 4</option>
+          <option value="5" selected>5 × 5</option>
+          <option value="6">6 × 6</option>
+          <option value="7">7 × 7</option>
+        </select>
+      </label>
+      <button id="new-game" class="primary">New game</button>
+      <button id="reset">Restart</button>
+      <button id="undo">Undo</button>
+      <button id="hint">Hint</button>
+    </section>
+
+    <section class="stats">
+      <div><span id="moves">0</span><small>moves</small></div>
+      <div><span id="lit">0</span><small>lit</small></div>
+      <div><span id="best">–</span><small>best</small></div>
+    </section>
+
+    <div id="grid" class="grid" role="group" aria-label="Lights Out board"></div>
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <footer>Keys: <kbd>N</kbd> new · <kbd>H</kbd> hint · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo</footer>
+  </main>
+  <script src="lights.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
